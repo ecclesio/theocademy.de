@@ -1,41 +1,805 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Theocademy – Coming Soon</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100dvh;
-            background-color: #f4f4f4;
-            color: #333;
-            text-align: center;
-        }
-        .container {
-            max-width: 600px;
-            padding: 20px;
-        }
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-        p {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theocademy — Theologische Bildung für Freikirchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: rgb(250, 250, 250);
+      --border: #E8E8E4;
+      --border-light: #F0F0EC;
+      --text: #1A1A18;
+      --text-secondary: #6B6B65;
+      --text-muted: #9B9B94;
+      --accent: oklch(0.41 0.24 263);
+      --accent-light: oklch(0.5 0.24 263);
+      --accent-bg: oklch(0.9 0.05 263);
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --radius: 8px;
+      --max: 720px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250, 250, 248, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 17px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .nav-cta:active { transform: scale(0.97); }
+
+    /* LAYOUT */
+    main { padding-top: 56px; }
+
+    section {
+      padding: 80px 24px;
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 120px 24px 100px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 20px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto 44px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: white;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--accent-light);}
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s, transform 0.1s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { border-color: var(--text-secondary); color: var(--text);}
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    /* PROBLEM */
+    .problem { background: var(--bg); }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      display: block;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .problem-item {
+      background: var(--bg);
+      padding: 28px 32px;
+    }
+
+    .problem-number {
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .problem-item p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .problem-item strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* VISION */
+    .vision { background: var(--surface); }
+
+    .vision-quote {
+      font-family: var(--serif);
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.5;
+      color: var(--text);
+      font-style: italic;
+      font-weight: 400;
+      border-left: 3px solid var(--accent);
+      padding-left: 28px;
+      margin-bottom: 28px;
+    }
+
+    .vision-body {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step-body {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* CURATION */
+    .curation { background: var(--surface); }
+
+    .curation-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .curation-card h3 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .curation-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .curation-card p + p { margin-top: 12px; }
+
+    /* FOR WHOM */
+    .for-whom { background: var(--bg); }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .audience-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px 24px;
+      background: var(--bg);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .audience-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(45, 80, 22, 0.06);
+    }
+
+    .audience-icon {
+      font-size: 22px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .audience-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .audience-body {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* WAITLIST */
+    .waitlist { background: var(--surface); }
+
+    .waitlist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .waitlist-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .waitlist-card h3 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .waitlist-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 200px;
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .email-input:focus { border-color: var(--accent); }
+    .email-input::placeholder { color: var(--text-muted); }
+
+    .btn-submit {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-submit-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-submit-primary:hover { background: var(--accent-light);}
+    .btn-submit-primary:active { transform: scale(0.97); }
+
+    .btn-submit-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-submit-secondary:hover { border-color: var(--text-secondary);}
+    .btn-submit-secondary:active { transform: scale(0.97); }
+
+    .success-msg {
+      display: none;
+      font-size: 13.5px;
+      color: var(--accent);
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .footer-brand small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--text-secondary); }
+
+    /* SECTION HEADERS */
+    .section-header { margin-bottom: 40px; }
+
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    .section-header p {
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    /* FADE IN */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.35s; }
+
+    /* RESPONSIVE */
+    @media (min-width: 600px) {
+      .problem-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .problem-item { border-right: none; }
+
+      .audience-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .waitlist-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Theocademy</h1>
-        <p><strong>Theologie für alle</strong></p>
-        <p>Wir arbeiten gerade an etwas Großartigem. Bleib dran!</p>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span>Theocademy</span></div>
+    <a href="#warteliste" class="nav-cta">Auf die Warteliste</a>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow fade-up">In Entwicklung · Für den deutschsprachigen Raum</span>
+        <h1 class="fade-up delay-1">Theologische Tiefe.<br /><em>Für jede Gemeinde.</em></h1>
+        <p class="hero-sub fade-up delay-2">
+          Die Menschen in deiner Gemeinde/Kirche wollen oft mehr als eine Predigt am Sonntag — aber der Weg ins Theologiestudium ist weit. Theocademy schließt diese Lücke.
+        </p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#warteliste" class="btn-primary">Ich möchte dabei sein</a>
+          <a href="#warteliste-content" class="btn-secondary">Ich biete Inhalte an</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- PROBLEM -->
+    <section class="problem">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Das Problem</span>
+          <h2>Warum theologische Bildung oft nicht dort ankommt, wo sie gebraucht wird</h2>
+          <p>Jeder Pastor kennt diesen Wunsch: Die Gemeinde mit echtem theologischem Fundament ausrüsten. Die Lücke zwischen Wunsch und Wirklichkeit hat drei Gesichter.</p>
+        </div>
+        <div class="problem-grid">
+          <div class="problem-item">
+            <span class="problem-number">01</span>
+            <p><strong>Der Pastor allein kann nicht alles lehren</strong> — nicht in dieser komplexen Welt, nicht für jeden Lebensabschnitt, nicht zu jedem Thema.</p>
+          </div>
+          <div class="problem-item">
+            <span class="problem-number">02</span>
+            <p><strong>Theologisches Wissen bleibt in Hörsälen.</strong> Hervorragende Lehrer im deutschsprachigen Raum erreichen Gemeinden kaum.</p>
+          </div>
+          <div class="problem-item">
+            <span class="problem-number">03</span>
+            <p><strong>Online: viel Angebot, keine Orientierung.</strong> Kein Qualitätscheck. Keine pastorale Richtung. Alles und Nichts, das wirklich zu deiner Gemeinde passt.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- VISION -->
+    <section class="vision">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Die Vision</span>
+          <h2>Was möglich wird</h2>
+        </div>
+        <blockquote class="vision-quote">
+          „Die Menschen in deiner Gemeinde/Kirche lernen von den besten theologischen Lehrern im deutschsprachigen Raum — so, wie es bestmöglich zu eurer Gemeinde passt."
+        </blockquote>
+        <p class="vision-body">
+          Theocademy verbindet, was bisher getrennt war: die Tiefe des Theologiestudiums mit der Zugänglichkeit, die Gemeindeglieder brauchen. Empfohlen von ihren Pastoren, verankert in ihren theologischen Überzeugungen.
+        </p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HOW IT WORKS -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Wie es funktioniert</span>
+          <h2>Drei Rollen, ein Ökosystem</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <div class="step-title">Theologen bringen ihr Wissen ein</div>
+              <p class="step-body">Pastoren, Dozenten und theologische Lehrer aus dem deutschsprachigen Raum stellen Kurse, Artikel und Videos bereit — bibeltreu, praxisnah, fundiert, auf Deutsch.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <div class="step-title">Pastoren kuratieren die Inhalte für ihre Gemeinde</div>
+              <p class="step-body">Du entscheidest, welche Inhalte zu eurer Gemeinde passen. Du empfiehlst, was hilfreich ist — und kannst einordnen, was es nicht ist. Theologische Richtung bleibt deine Verantwortung.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <div class="step-title">Gemeindeglieder lernen — wirklich</div>
+              <p class="step-body">Kein zufälliges Durchforsten von YouTube. Organisiert.Kein Studium nötig. Fundierte Inhalte, die von den eigenen Pastoren empfohlen wurden.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CURATION -->
+    <section class="curation">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Warum Kuration?</span>
+          <h2>Theologische Verantwortung<br />digital wahrnehmen</h2>
+        </div>
+        <div class="curation-card">
+          <h3>Das Internet ist voll mit theologischen Inhalten. Das Problem ist nicht die Menge — es ist die Orientierung.</h3>
+          <p>Theocademy gibt Pastoren ein konkretes Werkzeug, um theologische Verantwortung auch digital wahrzunehmen. Nicht als Zensur, sondern als Seelsorge: Du kennst deine Gemeinde. Du weißt, was sie braucht, was sie aufbaut — und was verwirrt oder sogar falsch ist.</p>
+          <p>Diese Stimme gehört dir. Theocademy macht sie hörbar.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FOR WHOM -->
+    <section class="for-whom">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Für wen</span>
+          <h2>Theocademy ist für dich</h2>
+        </div>
+        <div class="audience-grid">
+          <div class="audience-card">
+            <span class="audience-icon">🕊</span>
+            <div class="audience-title">Für Pastoren</div>
+            <p class="audience-body">Du willst deine Gemeinde tiefer führen — aber du kannst nicht alles selbst lehren. Theocademy gibt dir Inhalte, denen du vertrauen kannst, und die Möglichkeit, sie für deine Gemeinde einzuordnen.</p>
+          </div>
+          <div class="audience-card">
+            <span class="audience-icon">📖</span>
+            <div class="audience-title">Für Theologen & Lehrer</div>
+            <p class="audience-body">Du hast Wissen, das Gemeinden brauchen. Theocademy bringt deine Inhalte dorthin, wo sie wirken — direkt in die Hände von Menschen, die ernsthaft lernen wollen.</p>
+          </div>
+          <div class="audience-card">
+            <span class="audience-icon">✦</span>
+            <div class="audience-title">Für Gemeindeglieder</div>
+            <p class="audience-body">Du willst mehr verstehen — mehr als Sonntagspredigt, ohne den Aufwand eines Theologiestudiums. Theocademy öffnet die Tür zu theologischer Tiefe, empfohlen von deinen Pastoren.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WAITLIST -->
+    <section class="waitlist" id="warteliste">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Sei dabei</span>
+          <h2>Theocademy ist in Entwicklung</h2>
+          <p>Wir bauen gerade — und wir wollen, dass die richtigen Menschen von Anfang an dabei sind.</p>
+        </div>
+        <div class="waitlist-grid">
+          <div class="waitlist-card">
+            <h3>Ich bin interessiert</h3>
+            <p>Erhalte Updates und sei unter den Ersten, die Zugang bekommen.</p>
+            <div class="input-row">
+              <input type="email" class="email-input" placeholder="deine@email.de" id="email-user" />
+              <button class="btn-submit btn-submit-primary" onclick="handleSubmit('user')">Auf die Warteliste</button>
+            </div>
+            <div class="success-msg" id="success-user">✓ Danke — wir melden uns!</div>
+          </div>
+          <div class="waitlist-card" id="warteliste-content">
+            <h3>Ich möchte Inhalte beisteuern</h3>
+            <p>Du bist Theologe, Dozent oder Lehrer und willst dein Wissen einbringen?</p>
+            <div class="input-row">
+              <input type="email" class="email-input" placeholder="deine@email.de" id="email-content" />
+              <button class="btn-submit btn-submit-secondary" onclick="handleSubmit('content')">Als Content-Partner</button>
+            </div>
+            <div class="success-msg" id="success-content">✓ Danke — wir freuen uns auf dich!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        Theocademy
+        <small>Theologische Bildung für Freikirchen im deutschsprachigen Raum.</small>
+      </div>
     </div>
+  </footer>
+
+  <script>
+    function handleSubmit(type) {
+      const input = document.getElementById('email-' + type);
+      const success = document.getElementById('success-' + type);
+      const email = input.value.trim();
+
+      if (!email || !email.includes('@')) {
+        input.style.borderColor = '#c0392b';
+        input.focus();
+        setTimeout(() => input.style.borderColor = '', 1500);
+        return;
+      }
+
+      input.disabled = true;
+      input.closest('.input-row').querySelector('button').disabled = true;
+      success.style.display = 'block';
+    }
+
+    // Scroll-triggered fade for sections below hero
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section:not(.hero), .problem-item, .audience-card, .waitlist-card').forEach(el => {
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(14px)';
+      observer.observe(el);
+    });
+  </script>
+
 </body>
 </html>
