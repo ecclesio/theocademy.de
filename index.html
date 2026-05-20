@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script async src="https://tally.so/widgets/embed.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -567,6 +568,23 @@
         grid-template-columns: 1fr 1fr;
       }
     }
+
+    #dialog-form {
+      margin: auto;
+      height: stretch;
+      width: 90vw;
+      max-width: 500px;
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px;
+      overflow: hidden;
+
+      &::backdrop {
+        background: rgba(26, 26, 24, 0.6);
+        backdrop-filter: blur(4px);
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -735,8 +753,7 @@
             <h3>Ich bin interessiert</h3>
             <p>Erhalte Updates und sei unter den Ersten, die Zugang bekommen.</p>
             <div class="input-row">
-              <input type="email" class="email-input" placeholder="deine@email.de" id="email-user" />
-              <button class="btn-submit btn-submit-primary" onclick="handleSubmit('user')">Auf die Warteliste</button>
+              <button class="btn-submit btn-submit-primary" onclick="document.getElementById('dialog-form').showModal()">Auf die Warteliste</button>
             </div>
             <div class="success-msg" id="success-user">✓ Danke — wir melden uns!</div>
           </div>
@@ -744,8 +761,7 @@
             <h3>Ich möchte Inhalte beisteuern</h3>
             <p>Du bist Theologe, Dozent oder Lehrer und willst dein Wissen einbringen?</p>
             <div class="input-row">
-              <input type="email" class="email-input" placeholder="deine@email.de" id="email-content" />
-              <button class="btn-submit btn-submit-secondary" onclick="handleSubmit('content')">Als Content-Partner</button>
+              <button class="btn-submit btn-submit-secondary" onclick="document.getElementById('dialog-form').showModal()">Als Content-Partner</button>
             </div>
             <div class="success-msg" id="success-content">✓ Danke — wir freuen uns auf dich!</div>
           </div>
@@ -754,6 +770,12 @@
     </section>
 
   </main>
+
+  <!-- DIALOG -->
+  <dialog id="dialog-form">
+    <iframe data-tally-src="https://tally.so/r/5B8W6N" style="height: calc(100% - 50px);" width="100%" frameborder="0" marginheight="0" marginwidth="0" title="Warteliste"></iframe>
+    <button class="btn-submit btn-submit-secondary" onclick="document.getElementById('dialog-form').close()">Schließen</button>
+  </dialog>
 
   <!-- FOOTER -->
   <footer>
@@ -766,23 +788,6 @@
   </footer>
 
   <script>
-    function handleSubmit(type) {
-      const input = document.getElementById('email-' + type);
-      const success = document.getElementById('success-' + type);
-      const email = input.value.trim();
-
-      if (!email || !email.includes('@')) {
-        input.style.borderColor = '#c0392b';
-        input.focus();
-        setTimeout(() => input.style.borderColor = '', 1500);
-        return;
-      }
-
-      input.disabled = true;
-      input.closest('.input-row').querySelector('button').disabled = true;
-      success.style.display = 'block';
-    }
-
     // Scroll-triggered fade for sections below hero
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => {
