@@ -1,0 +1,108 @@
+/* Basis */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#faf9f7, #181817);
+  --text: light-dark(#252422, #e8e6e1);
+  --muted: light-dark(#68645e, #aaa69e);
+  --heading: light-dark(#171614, #f3f0e9);
+  --line: light-dark(#dedbd5, #383734);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.7;
+}
+
+/* Der eigentliche Blogbeitrag */
+article {
+  width: min(100% - 2rem, 680px);
+  margin: 0 auto;
+  padding: 4rem 0 6rem;
+}
+
+/* Serifenschrift für alle Überschriften */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 1rem;
+  color: var(--heading);
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 3.4rem);
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  margin-top: 3.5rem;
+}
+
+h3 {
+  font-size: 1.45rem;
+  margin-top: 2.5rem;
+}
+
+/* Sections */
+section {
+  margin: 3rem 0;
+}
+
+section + section {
+  border-top: 1px solid var(--line);
+  padding-top: 3rem;
+}
+
+/* Fließtext */
+p {
+  margin: 0 0 1.4rem;
+  max-width: 62ch;
+}
+
+/* Letzten Absatz nicht unnötig nach unten drücken */
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Kleine Bildschirme */
+@media (max-width: 600px) {
+  article {
+    width: min(100% - 1.5rem, 680px);
+    padding-top: 2.5rem;
+  }
+
+  section {
+    margin: 2.5rem 0;
+  }
+
+  section + section {
+    padding-top: 2.5rem;
+  }
+}
